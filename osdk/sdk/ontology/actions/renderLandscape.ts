@@ -11,11 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace renderLandscape {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attractorDensity: {
-      displayName: 'AttractorDensity';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +23,11 @@ export namespace renderLandscape {
       nullable: false;
       type: 'timestamp';
     };
-    dimensionCount: {
-      displayName: 'DimensionCount';
+    edgeDensity: {
+      displayName: 'EdgeDensity';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'double';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,8 +53,8 @@ export namespace renderLandscape {
       nullable: false;
       type: 'string';
     };
-    isNavigable: {
-      displayName: 'IsNavigable';
+    isRenderable: {
+      displayName: 'IsRenderable';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -65,11 +65,29 @@ export namespace renderLandscape {
       nullable: false;
       type: 'string';
     };
+    nodeCount: {
+      displayName: 'NodeCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     renderTimestamp: {
       displayName: 'RenderTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,14 +104,14 @@ export namespace renderLandscape {
   };
 
   /**
-   * Produces a visualization projection of the current state-space topology.
+   * Produces a topological rendering of the organism's energy-information landscape at the current epoch.
    */
   export interface Params {
-    readonly attractorDensity: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly dimensionCount: ActionParam.PrimitiveType<'integer'>;
+    readonly edgeDensity: ActionParam.PrimitiveType<'double'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +121,17 @@ export namespace renderLandscape {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isNavigable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isRenderable?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly landscapeName: ActionParam.PrimitiveType<'string'>;
 
+    readonly nodeCount: ActionParam.PrimitiveType<'integer'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly renderTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace renderLandscape {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produces a visualization projection of the current state-space topology.
+     * Produces a topological rendering of the organism's energy-information landscape at the current epoch.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: renderLandscape.Params,
@@ -132,29 +156,32 @@ export namespace renderLandscape {
 }
 
 /**
- * Produces a visualization projection of the current state-space topology.
+ * Produces a topological rendering of the organism's energy-information landscape at the current epoch.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} attractorDensity
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"integer">} dimensionCount
+ * @param {ActionParam.PrimitiveType<"double">} edgeDensity
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isNavigable]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isRenderable]
  * @param {ActionParam.PrimitiveType<"string">} landscapeName
+ * @param {ActionParam.PrimitiveType<"integer">} nodeCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [renderTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface renderLandscape extends ActionDefinition<renderLandscape.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'renderLandscape';
-    description: 'Produces a visualization projection of the current state-space topology.';
+    description: "Produces a topological rendering of the organism's energy-information landscape at the current epoch.";
     displayName: 'Render Landscape';
     modifiedEntities: {
       Landscape: {

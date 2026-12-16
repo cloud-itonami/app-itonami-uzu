@@ -17,30 +17,33 @@ import type {
 
 export namespace Landscape {
   export type PropertyKeys =
-    | 'attractorDensity'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dimensionCount'
+    | 'edgeDensity'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isNavigable'
+    | 'isRenderable'
     | 'landscapeName'
+    | 'nodeCount'
+    | 'ontologyVerificationState'
     | 'renderTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly navigatedOrganism: $SingleLinkAccessor<UzuOrganism>;
+    readonly hostOrganism: $SingleLinkAccessor<UzuOrganism>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttractorDensity'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attractorDensity: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,9 +53,9 @@ export namespace Landscape {
     /**
      *   property status: active
      *
-     *   display name: 'DimensionCount'
+     *   display name: 'EdgeDensity'
      */
-    readonly dimensionCount: $PropType['integer'] | undefined;
+    readonly edgeDensity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +83,9 @@ export namespace Landscape {
     /**
      *   property status: active
      *
-     *   display name: 'IsNavigable'
+     *   display name: 'IsRenderable'
      */
-    readonly isNavigable: $PropType['boolean'] | undefined;
+    readonly isRenderable: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +95,27 @@ export namespace Landscape {
     /**
      *   property status: active
      *
+     *   display name: 'NodeCount'
+     */
+    readonly nodeCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RenderTimestamp'
      */
     readonly renderTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface Landscape extends $ObjectTypeDefinition {
     strictProps: Landscape.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Landscape';
-    description: "A topological map of the organism's state space used for visualization and navigation.";
+    description: "A rendered topological view of the organism's energy-information topology at a given epoch.";
     displayName: 'Landscape';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface Landscape extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      navigatedOrganism: $ObjectMetadata.Link<UzuOrganism, false>;
+      hostOrganism: $ObjectMetadata.Link<UzuOrganism, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +182,9 @@ export interface Landscape extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttractorDensity'
+       *   display name: 'CanonicalTargetId'
        */
-      attractorDensity: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,9 +194,9 @@ export interface Landscape extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DimensionCount'
+       *   display name: 'EdgeDensity'
        */
-      dimensionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      edgeDensity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +224,9 @@ export interface Landscape extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsNavigable'
+       *   display name: 'IsRenderable'
        */
-      isNavigable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRenderable: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +236,27 @@ export interface Landscape extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'NodeCount'
+       */
+      nodeCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RenderTimestamp'
        */
       renderTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

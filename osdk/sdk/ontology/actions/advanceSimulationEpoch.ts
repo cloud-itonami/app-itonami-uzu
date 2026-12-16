@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace advanceSimulationEpoch {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -28,6 +34,12 @@ export namespace advanceSimulationEpoch {
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    epochCount: {
+      displayName: 'EpochCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -47,14 +59,8 @@ export namespace advanceSimulationEpoch {
       nullable: true;
       type: 'boolean';
     };
-    isicRev5Code: {
-      displayName: 'IsicRev5Code';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    lastActivationTimestamp: {
-      displayName: 'LastActivationTimestamp';
+    lastEpochTimestamp: {
+      displayName: 'LastEpochTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
@@ -62,8 +68,14 @@ export namespace advanceSimulationEpoch {
     metabolicRate: {
       displayName: 'MetabolicRate';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     organismName: {
       displayName: 'OrganismName';
@@ -71,11 +83,11 @@ export namespace advanceSimulationEpoch {
       nullable: false;
       type: 'string';
     };
-    simulationEpoch: {
-      displayName: 'SimulationEpoch';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,14 +104,18 @@ export namespace advanceSimulationEpoch {
   };
 
   /**
-   * Increments the simulation epoch and triggers a new active-inference cycle.
+   * Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
+
+    readonly epochCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +123,15 @@ export namespace advanceSimulationEpoch {
 
     readonly isDissipative?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
+    readonly lastEpochTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastActivationTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly metabolicRate: ActionParam.PrimitiveType<'double'>;
 
-    readonly metabolicRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly organismName: ActionParam.PrimitiveType<'string'>;
 
-    readonly simulationEpoch: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace advanceSimulationEpoch {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Increments the simulation epoch and triggers a new active-inference cycle.
+     * Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: advanceSimulationEpoch.Params,
@@ -140,30 +156,32 @@ export namespace advanceSimulationEpoch {
 }
 
 /**
- * Increments the simulation epoch and triggers a new active-inference cycle.
+ * Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"integer">} epochCount
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isDissipative]
- * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastActivationTimestamp]
- * @param {ActionParam.PrimitiveType<"double">} [metabolicRate]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [lastEpochTimestamp]
+ * @param {ActionParam.PrimitiveType<"double">} metabolicRate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} organismName
- * @param {ActionParam.PrimitiveType<"integer">} simulationEpoch
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface advanceSimulationEpoch extends ActionDefinition<advanceSimulationEpoch.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'advanceSimulationEpoch';
-    description: 'Increments the simulation epoch and triggers a new active-inference cycle.';
+    description: 'Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.';
     displayName: 'Advance Simulation Epoch';
     modifiedEntities: {
       UzuOrganism: {

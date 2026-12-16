@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateScorecard {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,6 +28,12 @@ export namespace generateScorecard {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    energyEfficiency: {
+      displayName: 'EnergyEfficiency';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     entityId: {
       displayName: 'EntityId';
@@ -35,40 +47,46 @@ export namespace generateScorecard {
       nullable: false;
       type: 'string';
     };
+    generatedTimestamp: {
+      displayName: 'GeneratedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isAboveThreshold: {
-      displayName: 'IsAboveThreshold';
+    informationGain: {
+      displayName: 'InformationGain';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'double';
     };
-    measurementEpoch: {
-      displayName: 'MeasurementEpoch';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    measurementTimestamp: {
-      displayName: 'MeasurementTimestamp';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    metricName: {
-      displayName: 'MetricName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    metricValue: {
-      displayName: 'MetricValue';
+    overallScore: {
+      displayName: 'OverallScore';
       multiplicity: false;
       nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    robustnessRating: {
+      displayName: 'RobustnessRating';
+      multiplicity: false;
+      nullable: true;
       type: 'double';
     };
     updatedAt: {
@@ -86,28 +104,34 @@ export namespace generateScorecard {
   };
 
   /**
-   * Computes a new scorecard measurement from current organism state and flow data.
+   * Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly energyEfficiency: ActionParam.PrimitiveType<'double'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generatedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isAboveThreshold: ActionParam.PrimitiveType<'boolean'>;
+    readonly informationGain: ActionParam.PrimitiveType<'double'>;
 
-    readonly measurementEpoch?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly measurementTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly overallScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly metricName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly metricValue: ActionParam.PrimitiveType<'double'>;
+    readonly robustnessRating?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace generateScorecard {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Computes a new scorecard measurement from current organism state and flow data.
+     * Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateScorecard.Params,
@@ -132,29 +156,32 @@ export namespace generateScorecard {
 }
 
 /**
- * Computes a new scorecard measurement from current organism state and flow data.
+ * Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"double">} energyEfficiency
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [generatedTimestamp]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isAboveThreshold
- * @param {ActionParam.PrimitiveType<"integer">} [measurementEpoch]
- * @param {ActionParam.PrimitiveType<"timestamp">} [measurementTimestamp]
- * @param {ActionParam.PrimitiveType<"string">} metricName
- * @param {ActionParam.PrimitiveType<"double">} metricValue
+ * @param {ActionParam.PrimitiveType<"double">} informationGain
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} overallScore
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} [robustnessRating]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateScorecard extends ActionDefinition<generateScorecard.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateScorecard';
-    description: 'Computes a new scorecard measurement from current organism state and flow data.';
+    description: 'Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.';
     displayName: 'Generate Scorecard';
     modifiedEntities: {
       Scorecard: {

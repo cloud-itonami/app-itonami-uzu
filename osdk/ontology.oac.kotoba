@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-uzu")
   (:iri-base "https://itonami.cloud/ns/uzu-simulation-organism#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :uzu-simulation-organism/UzuOrganism
     (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/organismName :uzu-simulation-organism/isicRev5Code :uzu-simulation-organism/simulationEpoch :uzu-simulation-organism/metabolicRate :uzu-simulation-organism/isDissipative :uzu-simulation-organism/lastActivationTimestamp])
-    (:invariant "Energy flow must continuously form information structure that re-wires the next energy flow; equilibrium states are forbidden.")
-    (:meaning "governing invariant"))
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/organismName :uzu-simulation-organism/epochCount :uzu-simulation-organism/metabolicRate :uzu-simulation-organism/isDissipative :uzu-simulation-organism/lastEpochTimestamp])
+    (:invariant "Energy flow must continuously form information structure that re-wires the next energy flow; a static structure without re-wiring violates t")
+    (:meaning "governor"))
 
   (class :uzu-simulation-organism/EnergyFlow
     (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/flowMagnitude :uzu-simulation-organism/flowDirection :uzu-simulation-organism/isCoupled :uzu-simulation-organism/flowOrigin :uzu-simulation-organism/flowTimestamp])
-    (:invariant "The organism boundary must maintain active-inference separation between internal states and external energy flows.")
-    (:meaning "boundary definition"))
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/flowIntensity :uzu-simulation-organism/flowDirection :uzu-simulation-organism/isCoupled :uzu-simulation-organism/flowOrigin :uzu-simulation-organism/flowTimestamp])
+    (:invariant "The organism's Markov blanket must remain closed — no information-energy coupling may cross the boundary without an active inference mediati")
+    (:meaning "boundary"))
 
   (class :uzu-simulation-organism/InformationStructure
     (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/structureType :uzu-simulation-organism/entropyLevel :uzu-simulation-organism/isStable :uzu-simulation-organism/formationEpoch :uzu-simulation-organism/lastModifiedTimestamp])
-    (:invariant "Kotoba datoms are append-only; no existing datom may be mutated or retracted without a compensating assertion.")
-    (:meaning "memory substrate"))
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/structureType :uzu-simulation-organism/complexityScore :uzu-simulation-organism/stabilityIndex :uzu-simulation-organism/isStable :uzu-simulation-organism/formationTimestamp])
+    (:invariant "Kotoba datoms are append-only; retraction is expressed as a new datom, never as mutation of a prior assertion.")
+    (:meaning "ledger"))
 
   (class :uzu-simulation-organism/KotobaDatom
     (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/datomSubject :uzu-simulation-organism/datomPredicate :uzu-simulation-organism/datomValue :uzu-simulation-organism/logSequence :uzu-simulation-organism/assertionTimestamp])
-    (:invariant "Every information structure must have a measurable energy flow coupling; decoupled structures are invalid.")
-    (:meaning "core mechanism"))
-
-  (class :uzu-simulation-organism/Scorecard
-    (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
-    (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/metricName :uzu-simulation-organism/metricValue :uzu-simulation-organism/isAboveThreshold :uzu-simulation-organism/measurementEpoch :uzu-simulation-organism/measurementTimestamp])
-    (:invariant "The organism operates within the Tamaki-centered artificial organism and must not actuate any physical system.")
-    (:meaning "scope constraint"))
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/subject :uzu-simulation-organism/predicate :uzu-simulation-organism/objectValue :uzu-simulation-organism/isValid :uzu-simulation-organism/assertedTimestamp])
+    (:invariant "Every energy flow measurement must be coupled to at least one information structure assertion, and every information structure must trace ba")
+    (:meaning "coupler"))
 
   (class :uzu-simulation-organism/Landscape
     (:extends [:kotoba/Resource])
-    (:implements [:uzu-simulation-organism/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :uzu-simulation-organism/entityId)
-    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/landscapeName :uzu-simulation-organism/dimensionCount :uzu-simulation-organism/attractorDensity :uzu-simulation-organism/isNavigable :uzu-simulation-organism/renderTimestamp])
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/landscapeName :uzu-simulation-organism/nodeCount :uzu-simulation-organism/edgeDensity :uzu-simulation-organism/isRenderable :uzu-simulation-organism/renderTimestamp])
+    (:invariant "Epoch counts must be strictly monotonically increasing; no epoch may be revisited or skipped within a single organism run.")
+    (:meaning "temporal"))
+
+  (class :uzu-simulation-organism/Scorecard
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :uzu-simulation-organism/entityId)
+    (:required [:uzu-simulation-organism/entityId :uzu-simulation-organism/overallScore :uzu-simulation-organism/energyEfficiency :uzu-simulation-organism/informationGain :uzu-simulation-organism/robustnessRating :uzu-simulation-organism/generatedTimestamp])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A topological map of the organism's state space used for visualization and navigation."))
+    (:meaning "A generated evaluation report measuring organism performance across energy, information, and robustness dimensions."))
 
   (relation :uzu-simulation-organism/organismEnergyFlows
     (:from :uzu-simulation-organism/UzuOrganism)
@@ -73,44 +81,56 @@
     (:to :uzu-simulation-organism/KotobaDatom)
     (:foreign-key :uzu-simulation-organism/entityId))
 
-  (relation :uzu-simulation-organism/organismScorecards
-    (:from :uzu-simulation-organism/UzuOrganism)
-    (:to :uzu-simulation-organism/Scorecard)
-    (:foreign-key :uzu-simulation-organism/entityId))
-
   (relation :uzu-simulation-organism/organismLandscapes
     (:from :uzu-simulation-organism/UzuOrganism)
     (:to :uzu-simulation-organism/Landscape)
     (:foreign-key :uzu-simulation-organism/entityId))
 
+  (relation :uzu-simulation-organism/organismScorecards
+    (:from :uzu-simulation-organism/UzuOrganism)
+    (:to :uzu-simulation-organism/Scorecard)
+    (:foreign-key :uzu-simulation-organism/entityId))
+
+  (cross-relation :uzu-simulation-organism/uzuSimulationOrganismToRepositoryAnchor
+    (:from :uzu-simulation-organism/UzuOrganism)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :uzu-simulation-organism/repositoryAnchorId))
+
+  (cross-relation :uzu-simulation-organism/uzuSimulationOrganismToCanonicalParent
+    (:from :uzu-simulation-organism/UzuOrganism)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :uzu-simulation-organism/canonicalTargetId))
+
   (action :uzu-simulation-organism/advance-simulation-epoch
     (:target :uzu-simulation-organism/UzuOrganism)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Increments the simulation epoch and triggers a new active-inference cycle."))
+    (:meaning "Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count."))
 
   (action :uzu-simulation-organism/measure-energy-flow
     (:target :uzu-simulation-organism/EnergyFlow)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Records a new measurement of flow magnitude and direction for the specified channel."))
+    (:meaning "Records a new energy flow measurement with intensity, direction, and coupling status."))
 
   (action :uzu-simulation-organism/assert-kotoba-datom
     (:target :uzu-simulation-organism/KotobaDatom)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends a new datom to the kotoba log with subject, predicate, and value."))
+    (:meaning "Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value."))
 
   (action :uzu-simulation-organism/generate-scorecard
     (:target :uzu-simulation-organism/Scorecard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Computes a new scorecard measurement from current organism state and flow data."))
+    (:meaning "Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions."))
 
   (action :uzu-simulation-organism/render-landscape
     (:target :uzu-simulation-organism/Landscape)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Produces a visualization projection of the current state-space topology."))
+    (:meaning "Produces a topological rendering of the organism's energy-information landscape at the current epoch."))
 
 )

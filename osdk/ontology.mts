@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-uzu under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,22 +128,24 @@ export const objUzuOrganism = defineObject({
   apiName: "UzuOrganism",
   displayName: "Uzu Organism",
   pluralDisplayName: "Uzu Organisms",
-  description: "The bounded simulation organism representing the dissipative information-energy vortex pattern made runnable.",
+  description: "A bounded dissipative information-energy simulation organism representing the vortex pattern of energy flow forming information structure.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     organismName: str(),
-    isicRev5Code: str(),
-    simulationEpoch: int(),
+    epochCount: int(),
     metabolicRate: dbl(),
     isDissipative: bool(),
-    lastActivationTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    lastEpochTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,21 +155,24 @@ export const objEnergyFlow = defineObject({
   apiName: "EnergyFlow",
   displayName: "Energy Flow",
   pluralDisplayName: "Energy Flows",
-  description: "A directed energy flow channel within the organism that couples to information structure formation.",
+  description: "A directed energy flow channel within the organism that carries thermodynamic work and information-coupling potential.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    flowMagnitude: dbl(),
+    flowIntensity: dbl(),
     flowDirection: str(),
     isCoupled: bool(),
     flowOrigin: str(),
     flowTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +182,24 @@ export const objInformationStructure = defineObject({
   apiName: "InformationStructure",
   displayName: "Information Structure",
   pluralDisplayName: "Information Structures",
-  description: "An information pattern formed by energy flow that re-wires subsequent energy flow paths.",
+  description: "An emergent information pattern formed by energy flow that re-wires subsequent energy pathways.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     structureType: str(),
-    entropyLevel: dbl(),
+    complexityScore: dbl(),
+    stabilityIndex: dbl(),
     isStable: bool(),
-    formationEpoch: int(),
-    lastModifiedTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    formationTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,45 +209,24 @@ export const objKotobaDatom = defineObject({
   apiName: "KotobaDatom",
   displayName: "Kotoba Datom",
   pluralDisplayName: "Kotoba Datoms",
-  description: "An append-only datom entry in the kotoba log serving as the organism's memory substrate.",
+  description: "An append-only datom record in the kotoba ledger representing a single assertion of information-energy coupling.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    datomSubject: str(),
-    datomPredicate: str(),
-    datomValue: str(),
-    logSequence: int(),
-    assertionTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objScorecard = defineObject({
-  apiName: "Scorecard",
-  displayName: "Scorecard",
-  pluralDisplayName: "Scorecards",
-  description: "A measurement artifact that grounds abstract energy metrics in observable flow data.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    metricName: str(),
-    metricValue: dbl(),
-    isAboveThreshold: bool(),
-    measurementEpoch: int(),
-    measurementTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    subject: str(),
+    predicate: str(),
+    objectValue: str(),
+    isValid: bool(),
+    assertedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,21 +236,51 @@ export const objLandscape = defineObject({
   apiName: "Landscape",
   displayName: "Landscape",
   pluralDisplayName: "Landscapes",
-  description: "A topological map of the organism's state space used for visualization and navigation.",
+  description: "A rendered topological view of the organism's energy-information topology at a given epoch.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     landscapeName: str(),
-    dimensionCount: int(),
-    attractorDensity: dbl(),
-    isNavigable: bool(),
+    nodeCount: int(),
+    edgeDensity: dbl(),
+    isRenderable: bool(),
     renderTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objScorecard = defineObject({
+  apiName: "Scorecard",
+  displayName: "Scorecard",
+  pluralDisplayName: "Scorecards",
+  description: "A generated evaluation report measuring organism performance across energy, information, and robustness dimensions.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    overallScore: dbl(),
+    energyEfficiency: dbl(),
+    informationGain: dbl(),
+    robustnessRating: dbl(),
+    generatedTimestamp: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -276,41 +337,18 @@ export const linkStructureDatoms = defineLink({
   one: {
     object: objInformationStructure,
     metadata: {
-      apiName: "logEntries",
-      displayName: "logEntries",
-      pluralDisplayName: "logEntries",
+      apiName: "assertedDatoms",
+      displayName: "assertedDatoms",
+      pluralDisplayName: "assertedDatoms",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objKotobaDatom,
     metadata: {
-      apiName: "governingStructure",
-      displayName: "governingStructure",
-      pluralDisplayName: "governingStructure",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkOrganismScorecards = defineLink({
-  apiName: "organismScorecards",
-  one: {
-    object: objUzuOrganism,
-    metadata: {
-      apiName: "scorecards",
-      displayName: "scorecards",
-      pluralDisplayName: "scorecards",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objScorecard,
-    metadata: {
-      apiName: "measuredOrganism",
-      displayName: "measuredOrganism",
-      pluralDisplayName: "measuredOrganism",
+      apiName: "subjectStructure",
+      displayName: "subjectStructure",
+      pluralDisplayName: "subjectStructure",
       visibility: "NORMAL",
     },
   },
@@ -331,26 +369,95 @@ export const linkOrganismLandscapes = defineLink({
   toMany: {
     object: objLandscape,
     metadata: {
-      apiName: "navigatedOrganism",
-      displayName: "navigatedOrganism",
-      pluralDisplayName: "navigatedOrganism",
+      apiName: "hostOrganism",
+      displayName: "hostOrganism",
+      pluralDisplayName: "hostOrganism",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkOrganismScorecards = defineLink({
+  apiName: "organismScorecards",
+  one: {
+    object: objUzuOrganism,
+    metadata: {
+      apiName: "scorecards",
+      displayName: "scorecards",
+      pluralDisplayName: "scorecards",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objScorecard,
+    metadata: {
+      apiName: "evaluatedOrganism",
+      displayName: "evaluatedOrganism",
+      pluralDisplayName: "evaluatedOrganism",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "uzuSimulationOrganismToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "uzuSimulationOrganismGovernedRecords",
+      displayName: "uzuSimulationOrganismGovernedRecords",
+      pluralDisplayName: "uzuSimulationOrganismGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objUzuOrganism,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "uzuSimulationOrganismToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "uzuSimulationOrganismDomainItems",
+      displayName: "uzuSimulationOrganismDomainItems",
+      pluralDisplayName: "uzuSimulationOrganismDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objUzuOrganism,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionAdvanceSimulationEpoch = defineCreateObjectAction({
   objectType: objUzuOrganism,
   apiName: "advance-simulation-epoch",
   displayName: "Advance Simulation Epoch",
-  description: "Increments the simulation epoch and triggers a new active-inference cycle.",
+  description: "Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     organismName: reqStr(),
-    isicRev5Code: reqStr(),
-    simulationEpoch: reqInt(),
+    epochCount: reqInt(),
+    metabolicRate: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,11 +470,11 @@ export const actionMeasureEnergyFlow = defineCreateObjectAction({
   objectType: objEnergyFlow,
   apiName: "measure-energy-flow",
   displayName: "Measure Energy Flow",
-  description: "Records a new measurement of flow magnitude and direction for the specified channel.",
+  description: "Records a new energy flow measurement with intensity, direction, and coupling status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    flowMagnitude: reqDbl(),
+    flowIntensity: reqDbl(),
     flowDirection: reqStr(),
     isCoupled: reqBool(),
     egressPermitted: reqBool(),
@@ -382,13 +489,13 @@ export const actionAssertKotobaDatom = defineCreateObjectAction({
   objectType: objKotobaDatom,
   apiName: "assert-kotoba-datom",
   displayName: "Assert Kotoba Datom",
-  description: "Appends a new datom to the kotoba log with subject, predicate, and value.",
+  description: "Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datomSubject: reqStr(),
-    datomPredicate: reqStr(),
-    datomValue: reqStr(),
+    subject: reqStr(),
+    predicate: reqStr(),
+    objectValue: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -401,13 +508,13 @@ export const actionGenerateScorecard = defineCreateObjectAction({
   objectType: objScorecard,
   apiName: "generate-scorecard",
   displayName: "Generate Scorecard",
-  description: "Computes a new scorecard measurement from current organism state and flow data.",
+  description: "Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    metricName: reqStr(),
-    metricValue: reqDbl(),
-    isAboveThreshold: reqBool(),
+    overallScore: reqDbl(),
+    energyEfficiency: reqDbl(),
+    informationGain: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -420,13 +527,13 @@ export const actionRenderLandscape = defineCreateObjectAction({
   objectType: objLandscape,
   apiName: "render-landscape",
   displayName: "Render Landscape",
-  description: "Produces a visualization projection of the current state-space topology.",
+  description: "Produces a topological rendering of the organism's energy-information landscape at the current epoch.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     landscapeName: reqStr(),
-    dimensionCount: reqInt(),
-    attractorDensity: reqDbl(),
+    nodeCount: reqInt(),
+    edgeDensity: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

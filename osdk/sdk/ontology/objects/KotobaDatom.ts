@@ -17,54 +17,45 @@ import type {
 
 export namespace KotobaDatom {
   export type PropertyKeys =
-    | 'assertionTimestamp'
+    | 'assertedTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'datomPredicate'
-    | 'datomSubject'
-    | 'datomValue'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'logSequence'
+    | 'isValid'
+    | 'objectValue'
+    | 'ontologyVerificationState'
+    | 'predicate'
+    | 'repositoryAnchorId'
+    | 'subject'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingStructure: $SingleLinkAccessor<InformationStructure>;
+    readonly subjectStructure: $SingleLinkAccessor<InformationStructure>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssertionTimestamp'
+     *   display name: 'AssertedTimestamp'
      */
-    readonly assertionTimestamp: $PropType['timestamp'] | undefined;
+    readonly assertedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomPredicate'
-     */
-    readonly datomPredicate: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomSubject'
-     */
-    readonly datomSubject: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DatomValue'
-     */
-    readonly datomValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +83,39 @@ export namespace KotobaDatom {
     /**
      *   property status: active
      *
-     *   display name: 'LogSequence'
+     *   display name: 'IsValid'
      */
-    readonly logSequence: $PropType['integer'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ObjectValue'
+     */
+    readonly objectValue: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Predicate'
+     */
+    readonly predicate: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Subject'
+     */
+    readonly subject: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
     strictProps: KotobaDatom.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaDatom';
-    description: "An append-only datom entry in the kotoba log serving as the organism's memory substrate.";
+    description: 'An append-only datom record in the kotoba ledger representing a single assertion of information-energy coupling.';
     displayName: 'Kotoba Datom';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingStructure: $ObjectMetadata.Link<InformationStructure, false>;
+      subjectStructure: $ObjectMetadata.Link<InformationStructure, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,33 +182,21 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssertionTimestamp'
+       *   display name: 'AssertedTimestamp'
        */
-      assertionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      assertedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomPredicate'
-       */
-      datomPredicate: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomSubject'
-       */
-      datomSubject: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DatomValue'
-       */
-      datomValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +224,39 @@ export interface KotobaDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LogSequence'
+       *   display name: 'IsValid'
        */
-      logSequence: $PropertyDef<'integer', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ObjectValue'
+       */
+      objectValue: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Predicate'
+       */
+      predicate: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Subject'
+       */
+      subject: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

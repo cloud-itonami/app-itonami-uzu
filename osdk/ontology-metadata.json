@@ -2,7 +2,7 @@
   "actionTypes": {
     "advance-simulation-epoch": {
       "apiName": "advance-simulation-epoch",
-      "description": "Increments the simulation epoch and triggers a new active-inference cycle.",
+      "description": "Advances the organism to the next Markov-blanket epoch, updating metabolic rate and epoch count.",
       "displayName": "Advance Simulation Epoch",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -35,6 +44,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "epochCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EpochCount",
           "required": true,
           "typeClasses": []
         },
@@ -109,21 +127,12 @@
           "required": false,
           "typeClasses": []
         },
-        "isicRev5Code": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IsicRev5Code",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastActivationTimestamp": {
+        "lastEpochTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastActivationTimestamp",
+          "displayName": "LastEpochTimestamp",
           "required": false,
           "typeClasses": []
         },
@@ -133,6 +142,15 @@
           },
           "description": "",
           "displayName": "MetabolicRate",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -145,13 +163,13 @@
           "required": true,
           "typeClasses": []
         },
-        "simulationEpoch": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "SimulationEpoch",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -178,7 +196,7 @@
     },
     "assert-kotoba-datom": {
       "apiName": "assert-kotoba-datom",
-      "description": "Appends a new datom to the kotoba log with subject, predicate, and value.",
+      "description": "Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.",
       "displayName": "Assert Kotoba Datom",
       "operations": [
         {
@@ -187,12 +205,21 @@
         }
       ],
       "parameters": {
-        "assertionTimestamp": {
+        "assertedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssertionTimestamp",
+          "displayName": "AssertedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -202,33 +229,6 @@
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomPredicate": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomPredicate",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomSubject": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomSubject",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomValue": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomValue",
           "required": true,
           "typeClasses": []
         },
@@ -312,13 +312,58 @@
             }
           }
         },
-        "logSequence": {
+        "isValid": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LogSequence",
+          "displayName": "IsValid",
           "required": false,
+          "typeClasses": []
+        },
+        "objectValue": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ObjectValue",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "predicate": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Predicate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "subject": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Subject",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +390,7 @@
     },
     "generate-scorecard": {
       "apiName": "generate-scorecard",
-      "description": "Computes a new scorecard measurement from current organism state and flow data.",
+      "description": "Computes and generates a performance scorecard for the organism across energy, information, and robustness dimensions.",
       "displayName": "Generate Scorecard",
       "operations": [
         {
@@ -354,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -369,6 +423,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "energyEfficiency": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EnergyEfficiency",
           "required": true,
           "typeClasses": []
         },
@@ -408,6 +471,15 @@
             }
           }
         },
+        "generatedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GeneratedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,49 +515,49 @@
             }
           }
         },
-        "isAboveThreshold": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsAboveThreshold",
-          "required": true,
-          "typeClasses": []
-        },
-        "measurementEpoch": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MeasurementEpoch",
-          "required": false,
-          "typeClasses": []
-        },
-        "measurementTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "MeasurementTimestamp",
-          "required": false,
-          "typeClasses": []
-        },
-        "metricName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "MetricName",
-          "required": true,
-          "typeClasses": []
-        },
-        "metricValue": {
+        "informationGain": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MetricValue",
+          "displayName": "InformationGain",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "overallScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "OverallScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "robustnessRating": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RobustnessRating",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -512,7 +584,7 @@
     },
     "measure-energy-flow": {
       "apiName": "measure-energy-flow",
-      "description": "Records a new measurement of flow magnitude and direction for the specified channel.",
+      "description": "Records a new energy flow measurement with intensity, direction, and coupling status.",
       "displayName": "Measure Energy Flow",
       "operations": [
         {
@@ -521,6 +593,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -584,12 +665,12 @@
           "required": true,
           "typeClasses": []
         },
-        "flowMagnitude": {
+        "flowIntensity": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "FlowMagnitude",
+          "displayName": "FlowIntensity",
           "required": true,
           "typeClasses": []
         },
@@ -655,6 +736,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -679,7 +778,7 @@
     },
     "render-landscape": {
       "apiName": "render-landscape",
-      "description": "Produces a visualization projection of the current state-space topology.",
+      "description": "Produces a topological rendering of the organism's energy-information landscape at the current epoch.",
       "displayName": "Render Landscape",
       "operations": [
         {
@@ -688,13 +787,13 @@
         }
       ],
       "parameters": {
-        "attractorDensity": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AttractorDensity",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -706,12 +805,12 @@
           "required": true,
           "typeClasses": []
         },
-        "dimensionCount": {
+        "edgeDensity": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "DimensionCount",
+          "displayName": "EdgeDensity",
           "required": true,
           "typeClasses": []
         },
@@ -795,12 +894,12 @@
             }
           }
         },
-        "isNavigable": {
+        "isRenderable": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNavigable",
+          "displayName": "IsRenderable",
           "required": false,
           "typeClasses": []
         },
@@ -813,12 +912,39 @@
           "required": true,
           "typeClasses": []
         },
+        "nodeCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "NodeCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "renderTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RenderTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -847,117 +973,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-uzu under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "EnergyFlow": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -987,7 +1105,7 @@
         "aliases": [],
         "apiName": "EnergyFlow",
         "datasources": [],
-        "description": "A directed energy flow channel within the organism that couples to information structure formation.",
+        "description": "A directed energy flow channel within the organism that carries thermodynamic work and information-coupling potential.",
         "displayName": "Energy Flow",
         "icon": {
           "color": "#2D72D2",
@@ -997,6 +1115,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnergyFlow.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1057,12 +1187,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "flowMagnitude": {
+          "flowIntensity": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "FlowMagnitude",
-            "rid": "ri.EnergyFlow.flowMagnitude",
+            "displayName": "FlowIntensity",
+            "rid": "ri.EnergyFlow.flowIntensity",
             "status": {
               "type": "active"
             },
@@ -1117,6 +1247,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnergyFlow.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnergyFlow.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1151,7 +1305,7 @@
     "InformationStructure": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1169,9 +1323,9 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "logEntries",
+          "apiName": "assertedDatoms",
           "cardinality": "MANY",
-          "displayName": "logEntries",
+          "displayName": "assertedDatoms",
           "linkTypeRid": "ri.InformationStructure.structure-datoms.KotobaDatom",
           "objectTypeApiName": "KotobaDatom",
           "status": "ACTIVE"
@@ -1181,7 +1335,7 @@
         "aliases": [],
         "apiName": "InformationStructure",
         "datasources": [],
-        "description": "An information pattern formed by energy flow that re-wires subsequent energy flow paths.",
+        "description": "An emergent information pattern formed by energy flow that re-wires subsequent energy pathways.",
         "displayName": "Information Structure",
         "icon": {
           "color": "#2D72D2",
@@ -1191,6 +1345,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.InformationStructure.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complexityScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ComplexityScore",
+            "rid": "ri.InformationStructure.complexityScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1227,18 +1405,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entropyLevel": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EntropyLevel",
-            "rid": "ri.InformationStructure.entropyLevel",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1251,12 +1417,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "formationEpoch": {
+          "formationTimestamp": {
             "dataType": {
-              "type": "integer"
+              "type": "timestamp"
             },
-            "displayName": "FormationEpoch",
-            "rid": "ri.InformationStructure.formationEpoch",
+            "displayName": "FormationTimestamp",
+            "rid": "ri.InformationStructure.formationTimestamp",
             "status": {
               "type": "active"
             },
@@ -1287,12 +1453,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedTimestamp": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedTimestamp",
-            "rid": "ri.InformationStructure.lastModifiedTimestamp",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.InformationStructure.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.InformationStructure.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stabilityIndex": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "StabilityIndex",
+            "rid": "ri.InformationStructure.stabilityIndex",
             "status": {
               "type": "active"
             },
@@ -1345,7 +1535,7 @@
     "KotobaDatom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1354,9 +1544,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingStructure",
+          "apiName": "subjectStructure",
           "cardinality": "ONE",
-          "displayName": "governingStructure",
+          "displayName": "subjectStructure",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.InformationStructure.structure-datoms.KotobaDatom",
           "objectTypeApiName": "InformationStructure",
@@ -1367,7 +1557,7 @@
         "aliases": [],
         "apiName": "KotobaDatom",
         "datasources": [],
-        "description": "An append-only datom entry in the kotoba log serving as the organism's memory substrate.",
+        "description": "An append-only datom record in the kotoba ledger representing a single assertion of information-energy coupling.",
         "displayName": "Kotoba Datom",
         "icon": {
           "color": "#2D72D2",
@@ -1377,12 +1567,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assertionTimestamp": {
+          "assertedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "AssertionTimestamp",
-            "rid": "ri.KotobaDatom.assertionTimestamp",
+            "displayName": "AssertedTimestamp",
+            "rid": "ri.KotobaDatom.assertedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaDatom.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1395,42 +1597,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.KotobaDatom.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomPredicate": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomPredicate",
-            "rid": "ri.KotobaDatom.datomPredicate",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomSubject": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomSubject",
-            "rid": "ri.KotobaDatom.datomSubject",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "datomValue": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DatomValue",
-            "rid": "ri.KotobaDatom.datomValue",
             "status": {
               "type": "active"
             },
@@ -1485,12 +1651,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "logSequence": {
+          "isValid": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "LogSequence",
-            "rid": "ri.KotobaDatom.logSequence",
+            "displayName": "IsValid",
+            "rid": "ri.KotobaDatom.isValid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "objectValue": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ObjectValue",
+            "rid": "ri.KotobaDatom.objectValue",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaDatom.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "predicate": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Predicate",
+            "rid": "ri.KotobaDatom.predicate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaDatom.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "subject": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Subject",
+            "rid": "ri.KotobaDatom.subject",
             "status": {
               "type": "active"
             },
@@ -1531,7 +1757,7 @@
     "Landscape": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1540,9 +1766,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "navigatedOrganism",
+          "apiName": "hostOrganism",
           "cardinality": "ONE",
-          "displayName": "navigatedOrganism",
+          "displayName": "hostOrganism",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.UzuOrganism.organism-landscapes.Landscape",
           "objectTypeApiName": "UzuOrganism",
@@ -1553,7 +1779,7 @@
         "aliases": [],
         "apiName": "Landscape",
         "datasources": [],
-        "description": "A topological map of the organism's state space used for visualization and navigation.",
+        "description": "A rendered topological view of the organism's energy-information topology at a given epoch.",
         "displayName": "Landscape",
         "icon": {
           "color": "#2D72D2",
@@ -1563,12 +1789,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attractorDensity": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AttractorDensity",
-            "rid": "ri.Landscape.attractorDensity",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Landscape.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1587,12 +1813,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "dimensionCount": {
+          "edgeDensity": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "DimensionCount",
-            "rid": "ri.Landscape.dimensionCount",
+            "displayName": "EdgeDensity",
+            "rid": "ri.Landscape.edgeDensity",
             "status": {
               "type": "active"
             },
@@ -1647,12 +1873,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNavigable": {
+          "isRenderable": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNavigable",
-            "rid": "ri.Landscape.isNavigable",
+            "displayName": "IsRenderable",
+            "rid": "ri.Landscape.isRenderable",
             "status": {
               "type": "active"
             },
@@ -1671,12 +1897,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "nodeCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "NodeCount",
+            "rid": "ri.Landscape.nodeCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Landscape.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "renderTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RenderTimestamp",
             "rid": "ri.Landscape.renderTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Landscape.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1717,7 +1979,7 @@
     "Scorecard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1726,9 +1988,9 @@
       },
       "linkTypes": [
         {
-          "apiName": "measuredOrganism",
+          "apiName": "evaluatedOrganism",
           "cardinality": "ONE",
-          "displayName": "measuredOrganism",
+          "displayName": "evaluatedOrganism",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.UzuOrganism.organism-scorecards.Scorecard",
           "objectTypeApiName": "UzuOrganism",
@@ -1739,7 +2001,7 @@
         "aliases": [],
         "apiName": "Scorecard",
         "datasources": [],
-        "description": "A measurement artifact that grounds abstract energy metrics in observable flow data.",
+        "description": "A generated evaluation report measuring organism performance across energy, information, and robustness dimensions.",
         "displayName": "Scorecard",
         "icon": {
           "color": "#2D72D2",
@@ -1749,6 +2011,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Scorecard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1767,6 +2041,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.Scorecard.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "energyEfficiency": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EnergyEfficiency",
+            "rid": "ri.Scorecard.energyEfficiency",
             "status": {
               "type": "active"
             },
@@ -1797,6 +2083,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generatedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedTimestamp",
+            "rid": "ri.Scorecard.generatedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1809,60 +2107,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isAboveThreshold": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsAboveThreshold",
-            "rid": "ri.Scorecard.isAboveThreshold",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "measurementEpoch": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "MeasurementEpoch",
-            "rid": "ri.Scorecard.measurementEpoch",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "measurementTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "MeasurementTimestamp",
-            "rid": "ri.Scorecard.measurementTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "metricName": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "MetricName",
-            "rid": "ri.Scorecard.metricName",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "metricValue": {
+          "informationGain": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "MetricValue",
-            "rid": "ri.Scorecard.metricValue",
+            "displayName": "InformationGain",
+            "rid": "ri.Scorecard.informationGain",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Scorecard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "overallScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "OverallScore",
+            "rid": "ri.Scorecard.overallScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Scorecard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "robustnessRating": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RobustnessRating",
+            "rid": "ri.Scorecard.robustnessRating",
             "status": {
               "type": "active"
             },
@@ -1903,7 +2201,7 @@
     "UzuOrganism": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1920,6 +2218,14 @@
           "status": "ACTIVE"
         },
         {
+          "apiName": "landscapes",
+          "cardinality": "MANY",
+          "displayName": "landscapes",
+          "linkTypeRid": "ri.UzuOrganism.organism-landscapes.Landscape",
+          "objectTypeApiName": "Landscape",
+          "status": "ACTIVE"
+        },
+        {
           "apiName": "scorecards",
           "cardinality": "MANY",
           "displayName": "scorecards",
@@ -1928,11 +2234,21 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "landscapes",
-          "cardinality": "MANY",
-          "displayName": "landscapes",
-          "linkTypeRid": "ri.UzuOrganism.organism-landscapes.Landscape",
-          "objectTypeApiName": "Landscape",
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.uzu-simulation-organism-to-repository-anchor.UzuOrganism",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.uzu-simulation-organism-to-canonical-parent.UzuOrganism",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1940,7 +2256,7 @@
         "aliases": [],
         "apiName": "UzuOrganism",
         "datasources": [],
-        "description": "The bounded simulation organism representing the dissipative information-energy vortex pattern made runnable.",
+        "description": "A bounded dissipative information-energy simulation organism representing the vortex pattern of energy flow forming information structure.",
         "displayName": "Uzu Organism",
         "icon": {
           "color": "#2D72D2",
@@ -1950,6 +2266,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UzuOrganism.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1980,6 +2308,18 @@
             },
             "displayName": "EntityId",
             "rid": "ri.UzuOrganism.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "epochCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EpochCount",
+            "rid": "ri.UzuOrganism.epochCount",
             "status": {
               "type": "active"
             },
@@ -2022,24 +2362,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicRev5Code": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "IsicRev5Code",
-            "rid": "ri.UzuOrganism.isicRev5Code",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "lastActivationTimestamp": {
+          "lastEpochTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastActivationTimestamp",
-            "rid": "ri.UzuOrganism.lastActivationTimestamp",
+            "displayName": "LastEpochTimestamp",
+            "rid": "ri.UzuOrganism.lastEpochTimestamp",
             "status": {
               "type": "active"
             },
@@ -2058,6 +2386,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UzuOrganism.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "organismName": {
             "dataType": {
               "type": "string"
@@ -2070,12 +2410,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "simulationEpoch": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "SimulationEpoch",
-            "rid": "ri.UzuOrganism.simulationEpoch",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UzuOrganism.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2112,54 +2452,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uzuSimulationOrganismGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "uzuSimulationOrganismGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.uzu-simulation-organism-to-repository-anchor.UzuOrganism",
+          "objectTypeApiName": "UzuOrganism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "uzuSimulationOrganismDomainItems",
+          "cardinality": "MANY",
+          "displayName": "uzuSimulationOrganismDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.uzu-simulation-organism-to-canonical-parent.UzuOrganism",
+          "objectTypeApiName": "UzuOrganism",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiUzu",
-    "description": "Ontology for the uzu vortex simulation organism that models information-energy coupling as a Markov-blanketed active-inference agent on an append-only kotoba Datom log.",
+    "description": "Ontology for the uzu vortex simulation organism that models information-energy coupling through Markov-blanketed active-inference agents on an append-only kotoba Datom ledger.",
     "displayName": "Uzu Dissipative Information-Energy Organism",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-uzu-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

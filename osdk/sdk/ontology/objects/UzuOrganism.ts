@@ -2,8 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { EnergyFlow } from './EnergyFlow.js';
-import type { Scorecard } from './Scorecard.js';
 import type { Landscape } from './Landscape.js';
+import type { Scorecard } from './Scorecard.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +21,37 @@ import type {
 
 export namespace UzuOrganism {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'epochCount'
     | 'executionMode'
     | 'governanceStatus'
     | 'isDissipative'
-    | 'isicRev5Code'
-    | 'lastActivationTimestamp'
+    | 'lastEpochTimestamp'
     | 'metabolicRate'
+    | 'ontologyVerificationState'
     | 'organismName'
-    | 'simulationEpoch'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly energyFlows: EnergyFlow.ObjectSet;
     readonly landscapes: Landscape.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly scorecards: Scorecard.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +73,12 @@ export namespace UzuOrganism {
     /**
      *   property status: active
      *
+     *   display name: 'EpochCount'
+     */
+    readonly epochCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,15 +97,9 @@ export namespace UzuOrganism {
     /**
      *   property status: active
      *
-     *   display name: 'IsicRev5Code'
+     *   display name: 'LastEpochTimestamp'
      */
-    readonly isicRev5Code: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'LastActivationTimestamp'
-     */
-    readonly lastActivationTimestamp: $PropType['timestamp'] | undefined;
+    readonly lastEpochTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +109,21 @@ export namespace UzuOrganism {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrganismName'
      */
     readonly organismName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SimulationEpoch'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly simulationEpoch: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +166,7 @@ export interface UzuOrganism extends $ObjectTypeDefinition {
     strictProps: UzuOrganism.StrictProps;
     requiredProps: 'entityId';
     apiName: 'UzuOrganism';
-    description: 'The bounded simulation organism representing the dissipative information-energy vortex pattern made runnable.';
+    description: 'A bounded dissipative information-energy simulation organism representing the vortex pattern of energy flow forming information structure.';
     displayName: 'Uzu Organism';
     icon: {
       type: 'blueprint';
@@ -157,20 +175,28 @@ export interface UzuOrganism extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       energyFlows: $ObjectMetadata.Link<EnergyFlow, true>;
       landscapes: $ObjectMetadata.Link<Landscape, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       scorecards: $ObjectMetadata.Link<Scorecard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +218,12 @@ export interface UzuOrganism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EpochCount'
+       */
+      epochCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -210,15 +242,9 @@ export interface UzuOrganism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicRev5Code'
+       *   display name: 'LastEpochTimestamp'
        */
-      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'LastActivationTimestamp'
-       */
-      lastActivationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      lastEpochTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +254,21 @@ export interface UzuOrganism extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrganismName'
        */
       organismName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SimulationEpoch'
+       *   display name: 'RepositoryAnchorId'
        */
-      simulationEpoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

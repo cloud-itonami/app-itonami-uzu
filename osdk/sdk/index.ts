@@ -12,9 +12,11 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   EnergyFlow,
+  RepositoryAnchor,
   InformationStructure,
   KotobaDatom,
   Landscape,
+  SekaiShushuDomain,
   Scorecard,
   UzuOrganism,
 } from './ontology/objects.js';

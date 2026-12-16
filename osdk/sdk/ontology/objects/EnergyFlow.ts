@@ -18,16 +18,19 @@ import type {
 
 export namespace EnergyFlow {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'flowDirection'
-    | 'flowMagnitude'
+    | 'flowIntensity'
     | 'flowOrigin'
     | 'flowTimestamp'
     | 'governanceStatus'
     | 'isCoupled'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,6 +40,12 @@ export namespace EnergyFlow {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +79,9 @@ export namespace EnergyFlow {
     /**
      *   property status: active
      *
-     *   display name: 'FlowMagnitude'
+     *   display name: 'FlowIntensity'
      */
-    readonly flowMagnitude: $PropType['double'] | undefined;
+    readonly flowIntensity: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -97,6 +106,18 @@ export namespace EnergyFlow {
      *   display name: 'IsCoupled'
      */
     readonly isCoupled: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface EnergyFlow extends $ObjectTypeDefinition {
     strictProps: EnergyFlow.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EnergyFlow';
-    description: 'A directed energy flow channel within the organism that couples to information structure formation.';
+    description: 'A directed energy flow channel within the organism that carries thermodynamic work and information-coupling potential.';
     displayName: 'Energy Flow';
     icon: {
       type: 'blueprint';
@@ -148,10 +169,10 @@ export interface EnergyFlow extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       formedStructures: $ObjectMetadata.Link<InformationStructure, true>;
@@ -161,6 +182,12 @@ export interface EnergyFlow extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +221,9 @@ export interface EnergyFlow extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FlowMagnitude'
+       *   display name: 'FlowIntensity'
        */
-      flowMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
+      flowIntensity: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,6 +248,18 @@ export interface EnergyFlow extends $ObjectTypeDefinition {
        *   display name: 'IsCoupled'
        */
       isCoupled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
