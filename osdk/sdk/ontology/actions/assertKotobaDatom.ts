@@ -11,35 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace assertKotobaDatom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assertionTimestamp: {
-      displayName: 'AssertionTimestamp';
+    assertedTimestamp: {
+      displayName: 'AssertedTimestamp';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    datomPredicate: {
-      displayName: 'DatomPredicate';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    datomSubject: {
-      displayName: 'DatomSubject';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    datomValue: {
-      displayName: 'DatomValue';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -65,11 +53,41 @@ export namespace assertKotobaDatom {
       nullable: false;
       type: 'string';
     };
-    logSequence: {
-      displayName: 'LogSequence';
+    isValid: {
+      displayName: 'IsValid';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    objectValue: {
+      displayName: 'ObjectValue';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    predicate: {
+      displayName: 'Predicate';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    subject: {
+      displayName: 'Subject';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,18 +104,14 @@ export namespace assertKotobaDatom {
   };
 
   /**
-   * Appends a new datom to the kotoba log with subject, predicate, and value.
+   * Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.
    */
   export interface Params {
-    readonly assertionTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly assertedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly datomPredicate: ActionParam.PrimitiveType<'string'>;
-
-    readonly datomSubject: ActionParam.PrimitiveType<'string'>;
-
-    readonly datomValue: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,7 +121,17 @@ export namespace assertKotobaDatom {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly logSequence?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly isValid?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly objectValue: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly predicate: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly subject: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace assertKotobaDatom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a new datom to the kotoba log with subject, predicate, and value.
+     * Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assertKotobaDatom.Params,
@@ -132,29 +156,32 @@ export namespace assertKotobaDatom {
 }
 
 /**
- * Appends a new datom to the kotoba log with subject, predicate, and value.
+ * Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assertionTimestamp]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assertedTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datomPredicate
- * @param {ActionParam.PrimitiveType<"string">} datomSubject
- * @param {ActionParam.PrimitiveType<"string">} datomValue
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [logSequence]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValid]
+ * @param {ActionParam.PrimitiveType<"string">} objectValue
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} predicate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} subject
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assertKotobaDatom extends ActionDefinition<assertKotobaDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assertKotobaDatom';
-    description: 'Appends a new datom to the kotoba log with subject, predicate, and value.';
+    description: 'Appends a new datom assertion to the kotoba ledger with subject, predicate, and object value.';
     displayName: 'Assert Kotoba Datom';
     modifiedEntities: {
       KotobaDatom: {

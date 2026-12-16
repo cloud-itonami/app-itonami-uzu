@@ -18,25 +18,40 @@ import type {
 
 export namespace InformationStructure {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complexityScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'entropyLevel'
     | 'executionMode'
-    | 'formationEpoch'
+    | 'formationTimestamp'
     | 'governanceStatus'
     | 'isStable'
-    | 'lastModifiedTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'stabilityIndex'
     | 'structureType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly logEntries: KotobaDatom.ObjectSet;
+    readonly assertedDatoms: KotobaDatom.ObjectSet;
     readonly sourceFlow: $SingleLinkAccessor<EnergyFlow>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplexityScore'
+     */
+    readonly complexityScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -58,21 +73,15 @@ export namespace InformationStructure {
     /**
      *   property status: active
      *
-     *   display name: 'EntropyLevel'
-     */
-    readonly entropyLevel: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'FormationEpoch'
+     *   display name: 'FormationTimestamp'
      */
-    readonly formationEpoch: $PropType['integer'] | undefined;
+    readonly formationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +97,21 @@ export namespace InformationStructure {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedTimestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedTimestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StabilityIndex'
+     */
+    readonly stabilityIndex: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface InformationStructure extends $ObjectTypeDefinition {
     strictProps: InformationStructure.StrictProps;
     requiredProps: 'entityId';
     apiName: 'InformationStructure';
-    description: 'An information pattern formed by energy flow that re-wires subsequent energy flow paths.';
+    description: 'An emergent information pattern formed by energy flow that re-wires subsequent energy pathways.';
     displayName: 'Information Structure';
     icon: {
       type: 'blueprint';
@@ -148,19 +169,31 @@ export interface InformationStructure extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      logEntries: $ObjectMetadata.Link<KotobaDatom, true>;
+      assertedDatoms: $ObjectMetadata.Link<KotobaDatom, true>;
       sourceFlow: $ObjectMetadata.Link<EnergyFlow, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplexityScore'
+       */
+      complexityScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,21 +215,15 @@ export interface InformationStructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntropyLevel'
-       */
-      entropyLevel: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'FormationEpoch'
+       *   display name: 'FormationTimestamp'
        */
-      formationEpoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      formationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +239,21 @@ export interface InformationStructure extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedTimestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StabilityIndex'
+       */
+      stabilityIndex: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

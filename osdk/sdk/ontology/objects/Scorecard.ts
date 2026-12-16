@@ -17,24 +17,33 @@ import type {
 
 export namespace Scorecard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'energyEfficiency'
     | 'entityId'
     | 'executionMode'
+    | 'generatedTimestamp'
     | 'governanceStatus'
-    | 'isAboveThreshold'
-    | 'measurementEpoch'
-    | 'measurementTimestamp'
-    | 'metricName'
-    | 'metricValue'
+    | 'informationGain'
+    | 'ontologyVerificationState'
+    | 'overallScore'
+    | 'repositoryAnchorId'
+    | 'robustnessRating'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly measuredOrganism: $SingleLinkAccessor<UzuOrganism>;
+    readonly evaluatedOrganism: $SingleLinkAccessor<UzuOrganism>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +59,12 @@ export namespace Scorecard {
     /**
      *   property status: active
      *
+     *   display name: 'EnergyEfficiency'
+     */
+    readonly energyEfficiency: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -62,39 +77,45 @@ export namespace Scorecard {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedTimestamp'
+     */
+    readonly generatedTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsAboveThreshold'
+     *   display name: 'InformationGain'
      */
-    readonly isAboveThreshold: $PropType['boolean'] | undefined;
+    readonly informationGain: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementEpoch'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly measurementEpoch: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MeasurementTimestamp'
+     *   display name: 'OverallScore'
      */
-    readonly measurementTimestamp: $PropType['timestamp'] | undefined;
+    readonly overallScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetricName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly metricName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MetricValue'
+     *   display name: 'RobustnessRating'
      */
-    readonly metricValue: $PropType['double'] | undefined;
+    readonly robustnessRating: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface Scorecard extends $ObjectTypeDefinition {
     strictProps: Scorecard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Scorecard';
-    description: 'A measurement artifact that grounds abstract energy metrics in observable flow data.';
+    description: 'A generated evaluation report measuring organism performance across energy, information, and robustness dimensions.';
     displayName: 'Scorecard';
     icon: {
       type: 'blueprint';
@@ -146,18 +167,24 @@ export interface Scorecard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      measuredOrganism: $ObjectMetadata.Link<UzuOrganism, false>;
+      evaluatedOrganism: $ObjectMetadata.Link<UzuOrganism, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +200,12 @@ export interface Scorecard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EnergyEfficiency'
+       */
+      energyEfficiency: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -185,39 +218,45 @@ export interface Scorecard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedTimestamp'
+       */
+      generatedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsAboveThreshold'
+       *   display name: 'InformationGain'
        */
-      isAboveThreshold: $PropertyDef<'boolean', 'nullable', 'single'>;
+      informationGain: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementEpoch'
+       *   display name: 'OntologyVerificationState'
        */
-      measurementEpoch: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MeasurementTimestamp'
+       *   display name: 'OverallScore'
        */
-      measurementTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      overallScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetricName'
+       *   display name: 'RepositoryAnchorId'
        */
-      metricName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MetricValue'
+       *   display name: 'RobustnessRating'
        */
-      metricValue: $PropertyDef<'double', 'nullable', 'single'>;
+      robustnessRating: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
